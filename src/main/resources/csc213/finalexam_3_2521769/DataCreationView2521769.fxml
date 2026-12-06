@@ -23,10 +23,12 @@
       <ComboBox fx:id="vechiletypeComboBox" layoutX="294.0" layoutY="167.0" prefHeight="25.0" prefWidth="217.0" />
       <Label layoutX="67.0" layoutY="131.0" prefHeight="17.0" prefWidth="168.0" style="-fx-background-color: #DDDDDD;" text="Enter  Vehicle Reg No:" />
       <TextField fx:id="vehicleRegid" layoutX="294.0" layoutY="127.0" prefHeight="25.0" prefWidth="217.0" />
-      <CheckBox fx:id="isUtilityid" layoutX="67.0" layoutY="219.0" mnemonicParsing="false" text="Is a Utility Vehicle?" />
+      <CheckBox fx:id="isUtilityid" layoutX="76.0" layoutY="246.0" mnemonicParsing="false" text="Is a Utility Vehicle?" />
       <Button layoutX="67.0" layoutY="270.0" mnemonicParsing="false" onAction="#ValidandAddNewTollButoon" prefHeight="25.0" prefWidth="443.0" text="Validate &amp; Add New TollPlazaVehicleTag to TollPlazaVehicleTag.bin file" />
       <Button layoutX="304.0" layoutY="356.0" mnemonicParsing="false" onAction="#gotoDataViewPageButton" prefHeight="25.0" prefWidth="207.0" text="Go to Data Processing View --&gt;" />
       <Label fx:id="tagMainatnceNotImputid" layoutX="67.0" layoutY="311.0" prefHeight="39.0" prefWidth="443.0" text="NOTE: Tag Maintenance Fee in BDT is not User Input. Need to calculate from other fields and supply to the constructor" wrapText="true" />
-      <CheckBox fx:id="isGovVechileid" layoutX="294.0" layoutY="219.0" mnemonicParsing="false" text="Is a Govt Vehicle?" />
+      <CheckBox fx:id="isGovVechileid" layoutX="304.0" layoutY="246.0" mnemonicParsing="false" text="Is a Govt Vehicle?" />
+      <TextField fx:id="tagMaintenancefeeid" layoutX="294.0" layoutY="200.0" prefHeight="25.0" prefWidth="217.0" />
+      <Label fx:id="tagMaintenceFeeid" layoutX="90.0" layoutY="205.0" prefHeight="17.0" prefWidth="168.0" style="-fx-background-color: #DDDDDD;" text="Tag Maintenence fee" />
    </children>
 </AnchorPane>
