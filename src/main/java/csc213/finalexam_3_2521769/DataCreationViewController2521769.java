@@ -4,9 +4,12 @@ package csc213.finalexam_3_2521769;
 import csc213.finalexam_1234567_3.AppendableObjectOutputStream;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.event.ActionEvent;
+import javafx.stage.Stage;
 
 import java.io.*;
 
@@ -45,14 +48,42 @@ public class DataCreationViewController2521769 {
 
     @FXML
     public void initialize() {
+
         vechiletypeComboBox.getItems().addAll(
                 "Car", "SUV", "MPV", "BUS", "Truck"
         );
+
     }
 
 
     @FXML
     public void gotoDataViewPageButton(ActionEvent actionEvent) {
+
+        try {
+
+            FXMLLoader myFxmlLoader = new FXMLLoader(
+                    TollPlazaVehicleTag.class.getResource(
+                            "DataProcessingView2521769.fxml"
+                    )
+            );
+
+            Scene nextScene = new Scene(myFxmlLoader.load());
+
+            Stage nextStage = new Stage();
+
+            nextStage.setTitle("Data Processing View");
+
+            nextStage.setScene(nextScene);
+
+            nextStage.show();
+
+        }
+
+        catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
 
     }
 
@@ -62,7 +93,7 @@ public class DataCreationViewController2521769 {
 
         try {
 
-            // Taking values from input fields
+            // Taking values
 
             int tagID = Integer.parseInt(tagid.getText());
 
@@ -84,35 +115,70 @@ public class DataCreationViewController2521769 {
             // Validation
 
             if (vehicleType == null) {
+
                 showAlert("Please select vehicle type");
                 return;
+
             }
 
-            if (utilityVehicle && balance > 0) {
-                showAlert("Utility vehicle balance must be zero");
+            if (tagID <= 0 || vehicleRegNo <= 0 ||
+                    balance < 0 || tagMaintenanceFee < 0) {
+
+                showAlert("Please enter valid positive values");
                 return;
+
             }
 
-            if (!utilityVehicle && balance < tagMaintenanceFee) {
+
+            // Calculate actual maintenance fee
+
+            float actualFee;
+
+            if (utilityVehicle) {
+
+                actualFee = 0;
+
+            }
+
+            else if (govtVehicle) {
+
+                actualFee = tagMaintenanceFee * 0.5f;
+
+            }
+
+            else {
+
+                actualFee = tagMaintenanceFee;
+
+            }
+
+
+            // Check balance
+
+            if (balance < actualFee) {
+
                 showAlert("Insufficient balance");
                 return;
+
             }
 
 
-            // Creating object
+            // Create object
 
             TollPlazaVehicleTag t = new TollPlazaVehicleTag(
+
                     tagID,
-                    (int) balance,
                     vehicleRegNo,
+                    balance,
                     vehicleType,
                     tagMaintenanceFee,
                     utilityVehicle,
                     govtVehicle
+
             );
 
 
-            // Saving object
+            // Save object
 
             File f = new File("TollPlazaVehicleTag.bin");
 
@@ -126,7 +192,9 @@ public class DataCreationViewController2521769 {
 
                 oos = new AppendableObjectOutputStream(fos);
 
-            } else {
+            }
+
+            else {
 
                 fos = new FileOutputStream(f);
 
@@ -134,11 +202,14 @@ public class DataCreationViewController2521769 {
 
             }
 
+
             oos.writeObject(t);
 
             oos.close();
 
+
             showAlert("Toll vehicle tag added successfully!");
+
 
         }
 
